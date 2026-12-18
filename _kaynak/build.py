@@ -1,9 +1,14 @@
 # cokobik.work sayfalarını üretir: python3 _kaynak/build.py (site klasöründen)
 # Destek, gizlilik ve Meowtown ayrıntı metinleri _kaynak/*.html parçalarından gelir.
 from pathlib import Path
+import hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / '_kaynak'
+
+def v(name):
+    # içerik değişince adres de değişsin (Cloudflare/tarayıcı önbelleği eski dosyayı vermesin)
+    return '/' + name + '?v=' + hashlib.sha1((ROOT / name).read_bytes()).hexdigest()[:8]
 
 def L(en, tr):
     return f'<span data-l="en">{en}</span><span data-l="tr">{tr}</span>'
@@ -34,8 +39,8 @@ def head(title, desc, url, extra=''):
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<script src="/lang.js"></script>{extra}
+<link rel="stylesheet" href="{v('style.css')}">
+<script src="{v('lang.js')}"></script>{extra}
 </head>
 '''
 
@@ -54,7 +59,7 @@ FOOT = f'''<footer><div class="wrap">
   <a href="/support/">{L('Support', 'Destek')}</a>
   <a href="/privacy/">{L('Privacy', 'Gizlilik')}</a>
 </div></footer>
-<script src="/galeri.js" defer></script>
+<script src="{v('galeri.js')}" defer></script>
 </body>
 </html>
 '''
