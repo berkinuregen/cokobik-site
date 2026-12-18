@@ -20,7 +20,7 @@
 * { box-sizing: border-box; }
 html { background: var(--bark); color-scheme: dark; }
 body { margin: 0; color: var(--paper); font: 400 18px/1.6 var(--text); font-optical-sizing: auto; }
-img.px, canvas { image-rendering: pixelated; }
+img.px { image-rendering: pixelated; }
 a { color: var(--flame); text-underline-offset: 3px; text-decoration-thickness: 2px; }
 a:hover { color: var(--paper); }
 :focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; }
@@ -34,8 +34,7 @@ h1 { font-size: clamp(44px, 7vw, 80px); }
 h2 { font-size: clamp(36px, 4.6vw, 52px); }
 
 /* üst çubuk: ana sayfada sahnenin üstünde durur */
-.top { padding: 18px 0; background: var(--night); border-bottom: 4px solid var(--soil); }
-.top.over { position: absolute; inset: 0 0 auto; background: none; border: 0; z-index: 2; }
+.top { padding: 14px 0; background: var(--night); border-bottom: 4px solid var(--soil); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .top .logo img { display: block; height: 52px; width: auto; }
 .top nav { display: flex; align-items: center; gap: 22px; font: 26px/1 var(--pixel); }
@@ -44,26 +43,18 @@ h2 { font-size: clamp(36px, 4.6vw, 52px); }
 .lang { font: inherit; font-size: 22px; color: var(--paper); background: transparent; border: 2px solid var(--edge); padding: 4px 10px 2px; cursor: pointer; }
 .lang:hover { border-color: var(--flame); }
 
-/* sahne */
-.hero { position: relative; background: var(--night); overflow: hidden; border-bottom: 6px solid var(--soil); }
-#sahne { display: block; margin: 0 auto; }
-.hero-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; pointer-events: none; }
-.hero-text > * { max-width: 520px; pointer-events: auto; }
-.hero h1 { text-shadow: 4px 4px 0 var(--night); }
-.hero p { color: var(--muted); font-size: 19px; margin: 18px 0 0; text-shadow: 0 0 12px var(--night), 2px 2px 0 var(--night); }
-
 /* oyun bloğu */
-.game { padding: 80px 0 56px; }
-.game-grid { display: grid; grid-template-columns: 320px 1fr; gap: 64px; align-items: start; }
+.game { padding: 48px 0 56px; }
+.game-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 56px; align-items: center; }
 .phone { margin: 0; }
 .phone .screen { border: 10px solid #140d08; border-radius: 44px; overflow: hidden; background: #140d08; box-shadow: 8px 8px 0 #120b07, 0 0 0 2px var(--edge); }
 .phone .screen img { display: block; width: 100%; height: auto; }
-.phone figcaption { margin-top: 18px; text-align: center; color: var(--muted); font: 24px/1 var(--pixel); }
-.game-info { padding-top: 12px; }
-.game-info .icon { display: block; width: 96px; height: 96px; border-radius: 22px; border: 3px solid #120b07; image-rendering: pixelated; margin-bottom: 22px; }
+.phone figcaption { margin-top: 14px; text-align: center; color: var(--muted); font: 24px/1 var(--pixel); }
+.game-info h1 { font-size: clamp(44px, 5.6vw, 68px); }
+.game-info .icon { display: block; width: 88px; height: 88px; border-radius: 20px; border: 3px solid #120b07; image-rendering: pixelated; margin-bottom: 18px; }
 .game-info .sub { color: var(--ember); font-size: 19px; font-weight: 600; margin: 10px 0 18px; }
 .game-info p { max-width: 58ch; }
-.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 28px 0 36px; }
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 24px 0 28px; }
 .store { display: inline-flex; align-items: center; gap: 10px; font: 24px/1 var(--pixel); color: var(--bark); background: var(--flame); padding: 12px 18px 10px; box-shadow: 4px 4px 0 #120b07; opacity: .75; cursor: default; }
 .more { font: 26px/1 var(--pixel); }
 .thumbs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; max-width: 560px; }
@@ -74,17 +65,29 @@ h2 { font-size: clamp(36px, 4.6vw, 52px); }
 html[lang=en] .thumbs img[data-l=en], html[lang=tr] .thumbs img[data-l=tr] { display: block; }
 
 /* stüdyo ve metin sayfaları */
-.studio { background: var(--soil); padding: 64px 0 72px; border-top: 4px solid var(--edge); }
-.studio p { color: var(--muted); }
-.mail { font: 34px/1 var(--pixel); }
+.studio { background: var(--soil); padding: 36px 0; border-top: 4px solid var(--edge); }
+.studio-row { display: flex; align-items: center; gap: 28px; }
+.studio-row img { flex: none; width: 72px; height: 72px; }
+.studio p { margin: 0; color: var(--muted); max-width: 70ch; }
+.studio b { color: var(--paper); font-weight: 600; }
 main.prose { padding: 56px 24px 40px; }
 .prose h1 { margin-bottom: 18px; }
 .prose h2, .details h2 { font-size: 38px; margin: 48px 0 14px; color: var(--flame); }
 .prose .muted { color: var(--muted); }
 .prose .btn { font: 30px/1 var(--pixel); }
 
+/* mekân şeridi */
+.journey { padding: 56px 0 60px; background: var(--night); border-top: 4px solid var(--soil); }
+.journey p { color: var(--muted); max-width: 62ch; margin: 12px 0 28px; }
+.strip { overflow-x: auto; padding: 0 24px 6px; }
+.strip figure { margin: 0 auto; width: 1120px; }
+.strip img { display: block; width: 1120px; height: auto; border: 4px solid #120b07; box-shadow: 6px 6px 0 #070b08; }
+.strip ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: 14px 0 0; padding: 0; }
+.strip li { text-align: center; font: 26px/1 var(--pixel); color: var(--paper); }
+.strip li:not(:last-child)::after { content: '›'; float: right; color: var(--ember); margin-right: -6px; }
+
 /* Meowtown ayrıntıları */
-.details { padding: 8px 0 40px; border-top: 4px solid var(--soil); }
+.details { padding: 8px 0 48px; }
 .details ul, .details p { max-width: 68ch; }
 .details li { margin: 0 0 10px; }
 .details li b { color: var(--flame); font-weight: 600; }
@@ -102,15 +105,15 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22p
 footer img { height: 26px; width: auto; }
 
 @media (max-width: 900px) {
-  .hero-text { position: static; padding: 8px 24px 32px; }
-  .top.over { position: static; background: var(--night); }
   .game-grid { grid-template-columns: 1fr; gap: 40px; }
   .game-info { display: contents; }
   .game-info > * { grid-column: 1; }
   .game-grid { gap: 0; }
-  .phone { order: 2; max-width: 300px; margin: 28px auto 0; }
+  .phone { order: 2; width: 270px; margin: 28px auto 0; }
   .thumbs { order: 1; }
-  .game { padding-top: 48px; }
+  .game { padding-top: 32px; }
+  .studio-row { align-items: flex-start; gap: 18px; }
+  .studio-row img { width: 48px; height: 48px; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }

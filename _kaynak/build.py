@@ -49,7 +49,6 @@ def nav(current, over=False):
 '''
 
 FOOT = f'''<footer><div class="wrap">
-  <img class="px" src="/img/ates.png" width="26" height="26" alt="">
   <span>© 2026 Çokobik Games</span>
   <a href="mailto:support@cokobik.work">support@cokobik.work</a>
   <a href="/support/">{L('Support', 'Destek')}</a>
@@ -60,55 +59,63 @@ FOOT = f'''<footer><div class="wrap">
 </html>
 '''
 
-def game_block(h):
+def game_block(more):
     thumbs = ''.join(
         f'<button type="button" data-shot="{i}" aria-pressed="{"true" if n == 0 else "false"}" aria-label="{e}">'
         f'<img data-l="en" src="/img/shots/en-{i}.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-{i}.jpg" alt="" loading="lazy"></button>'
         for n, (i, e, t) in enumerate(SHOTS))
     caps = ' '.join(f'data-en-{i}="{e}" data-tr-{i}="{t}"' for i, e, t in SHOTS)
     return f'''<section class="game" id="oyunlar"><div class="wrap game-grid">
+  <div class="game-info">
+    <img class="icon" src="/img/meowtown-icon.png" width="88" height="88" alt="">
+    <h1>Meowtown: Cat Clicker</h1>
+    <p class="sub">{L('A cozy idle game with cats, for iPhone', 'iPhone için kedili, rahatlatıcı bir idle oyun')}</p>
+    <p data-l="en">Pet street cats, earn purrs and build them a home, from a cold sidewalk to a five-star cat hotel. Seventeen cats to find, five places to move into. No ads, no account, no internet needed.</p>
+    <p data-l="tr">Sokak kedilerini sev, mırlama topla ve onlara soğuk kaldırımdan beş yıldızlı kedi oteline uzanan bir yuva kur. Bulunacak on yedi kedi, taşınılacak beş mekân var. Reklam yok, hesap yok, internet gerekmez.</p>
+    <div class="btns">
+      <span class="store" aria-disabled="true">{L('Coming soon to the App Store', "Yakında App Store'da")}</span>
+      {f'<a class="more" href="/meowtown/">{L("About the game", "Oyunu tanı")}</a>' if more else ''}
+    </div>
+    <div class="thumbs" role="group" aria-label="Screenshots">{thumbs}</div>
+  </div>
   <figure class="phone" {caps}>
     <div class="screen"><img id="shot" src="/img/shots/en-1-sokak.jpg" width="440" height="956" alt="Meowtown: Street corner"></div>
     <figcaption id="shot-cap">{L('Street corner', 'Sokak köşesi')}</figcaption>
   </figure>
-  <div class="game-info">
-    <img class="icon" src="/img/meowtown-icon.png" width="96" height="96" alt="">
-    <{h}>Meowtown: Cat Clicker</{h}>
-    <p class="sub">{L('A cozy idle game with cats, for iPhone', 'iPhone için kedili, rahatlatıcı bir idle oyun')}</p>
-    <p data-l="en">Pet street cats, earn purrs and build them a home, from a cold sidewalk to a five-star cat hotel. Seventeen cats to find, five places to move into, and nothing to buy: no ads, no account, no internet needed.</p>
-    <p data-l="tr">Sokak kedilerini sev, mırlama topla ve onlara soğuk kaldırımdan beş yıldızlı kedi oteline uzanan bir yuva kur. Bulunacak on yedi kedi, taşınılacak beş mekân var; reklam yok, hesap yok, internet gerekmez.</p>
-    <div class="btns">
-      <span class="store" aria-disabled="true">{L('Coming soon to the App Store', "Yakında App Store'da")}</span>
-      {'' if h == 'h1' else f'<a class="more" href="/meowtown/">{L("About the game", "Oyunu tanı")}</a>'}
-    </div>
-    <div class="thumbs" role="group" aria-label="Screenshots">{thumbs}</div>
+</div></section>
+'''
+
+VENUES = [('Street corner', 'Sokak köşesi'), ('Backyard', 'Arka bahçe'), ('Cat café', 'Kedi kafe'), ('Rooftop', 'Çatı katı'), ('Cat hotel', 'Kedi oteli')]
+
+def journey():
+    caps = ''.join(f'<li>{L(e, t)}</li>' for e, t in VENUES)
+    return f'''<section class="journey"><div class="wrap">
+  <h2>{L('From the sidewalk to a cat hotel', 'Kaldırımdan kedi oteline')}</h2>
+  <p data-l="en">Your cats start on a cold street corner. Every move brings a new place, new items and new cats to meet.</p>
+  <p data-l="tr">Kedilerin soğuk bir sokak köşesinde başlıyor. Her taşınmada yeni bir mekân, yeni eşyalar ve tanışılacak yeni kediler geliyor.</p>
+</div>
+<div class="strip"><figure>
+  <img class="px" src="/img/mekanlar.png" width="1120" height="384" alt="">
+  <ol>{caps}</ol>
+</figure></div>
+</section>
+'''
+
+STUDIO = f'''<section class="studio"><div class="wrap studio-row">
+  <img class="px" src="/img/ates.png" width="72" height="72" alt="">
+  <div>
+    <p data-l="en"><b>Çokobik Games</b> is a small studio in Istanbul making cozy pixel-art games. Found a bug, have an idea, or want to tell us about your cats? Write to <a href="mailto:support@cokobik.work">support@cokobik.work</a>.</p>
+    <p data-l="tr"><b>Çokobik Games</b>, İstanbul'da rahatlatıcı piksel oyunlar yapan küçük bir stüdyo. Bir hata mı buldun, bir fikrin mi var, ya da kedilerini mi anlatmak istiyorsun? <a href="mailto:support@cokobik.work">support@cokobik.work</a> adresine yaz.</p>
   </div>
 </div></section>
 '''
 
 def page_index():
-    return head('Çokobik Games', 'Small, warm pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.', '/', '\n<script src="/sahne.js" defer></script>') + '<body class="home">\n' + nav('games', over=True) + f'''<section class="hero">
-  <canvas id="sahne" aria-hidden="true"></canvas>
-  <div class="wrap hero-text">
-    <h1>{L('Small games, told by the fire', 'Ateş başında anlatılan küçük oyunlar')}</h1>
-    <p data-l="en">Çokobik Games is a tiny studio in Istanbul making cozy pixel-art games, one pixel at a time. Our first game, Meowtown, is coming soon to iPhone.</p>
-    <p data-l="tr">Çokobik Games, İstanbul'da piksel piksel rahatlatıcı oyunlar yapan küçük bir stüdyo. İlk oyunumuz Meowtown yakında iPhone'da.</p>
-  </div>
-</section>
-<main>
-{game_block('h2')}
-<section class="studio"><div class="wrap narrow">
-  <h2>{L('Say hello', 'Merhaba de')}</h2>
-  <p data-l="en">Found a bug, have an idea, or just want to tell us about your cats? We read every message.</p>
-  <p data-l="tr">Bir hata mı buldun, bir fikrin mi var, ya da sadece kedilerini mi anlatmak istiyorsun? Her mesajı okuyoruz.</p>
-  <p><a class="mail" href="mailto:support@cokobik.work">support@cokobik.work</a></p>
-</div></section>
-</main>
-''' + FOOT
+    return head('Çokobik Games', 'Small, cozy pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.', '/') + '<body>\n' + nav('games') + '<main>\n' + game_block(True) + journey() + STUDIO + '</main>\n' + FOOT
 
 def page_meowtown():
     inner = (SRC / 'meowtown.html').read_text()
-    return head('Meowtown: Cat Clicker · Çokobik Games', 'Pet street cats, earn purrs and build them a home. A cozy idle game for iPhone.', '/meowtown/') + '<body>\n' + nav('games') + '<main>\n' + game_block('h1') + f'''<section class="details"><div class="wrap">
+    return head('Meowtown: Cat Clicker · Çokobik Games', 'Pet street cats, earn purrs and build them a home. A cozy idle game for iPhone.', '/meowtown/') + '<body>\n' + nav('games') + '<main>\n' + game_block(False) + journey() + f'''<section class="details"><div class="wrap">
 {inner}
 </div></section>
 </main>

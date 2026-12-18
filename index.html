@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Çokobik Games</title>
-<meta name="description" content="Small, warm pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.">
+<meta name="description" content="Small, cozy pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.">
 <meta property="og:title" content="Çokobik Games">
-<meta property="og:description" content="Small, warm pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.">
+<meta property="og:description" content="Small, cozy pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.">
 <meta property="og:image" content="https://cokobik.work/img/og.png">
 <meta property="og:url" content="https://cokobik.work/">
 <meta name="theme-color" content="#0c1410">
@@ -15,50 +15,50 @@
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/lang.js"></script>
-<script src="/sahne.js" defer></script>
 </head>
-<body class="home">
-<header class="top over"><div class="wrap">
+<body>
+<header class="top"><div class="wrap">
   <a class="logo" href="/"><img class="px" src="/img/logo.png" width="156" height="52" alt="Çokobik Games"></a>
   <nav><a href="/#oyunlar" aria-current=page><span data-l="en">Games</span><span data-l="tr">Oyunlar</span></a><a href="/support/"><span data-l="en">Support</span><span data-l="tr">Destek</span></a><a href="/privacy/"><span data-l="en">Privacy</span><span data-l="tr">Gizlilik</span></a><button class="lang" type="button" onclick="toggleLang()"><span data-l="en">Türkçe</span><span data-l="tr">English</span></button></nav>
 </div></header>
-<section class="hero">
-  <canvas id="sahne" aria-hidden="true"></canvas>
-  <div class="wrap hero-text">
-    <h1><span data-l="en">Small games, told by the fire</span><span data-l="tr">Ateş başında anlatılan küçük oyunlar</span></h1>
-    <p data-l="en">Çokobik Games is a tiny studio in Istanbul making cozy pixel-art games, one pixel at a time. Our first game, Meowtown, is coming soon to iPhone.</p>
-    <p data-l="tr">Çokobik Games, İstanbul'da piksel piksel rahatlatıcı oyunlar yapan küçük bir stüdyo. İlk oyunumuz Meowtown yakında iPhone'da.</p>
-  </div>
-</section>
 <main>
 <section class="game" id="oyunlar"><div class="wrap game-grid">
-  <figure class="phone" data-en-1-sokak="Street corner" data-tr-1-sokak="Sokak köşesi" data-en-2-bahce-esyalar="Backyard and items" data-tr-2-bahce-esyalar="Arka bahçe ve eşyalar" data-en-3-kafe="Cat café" data-tr-3-kafe="Kedi kafe" data-en-4-sepet="A legendary cat" data-tr-4-sepet="Efsanevi bir kedi" data-en-5-cati="Rooftop" data-tr-5-cati="Çatı katı" data-en-6-otel="Cat hotel" data-tr-6-otel="Kedi oteli" data-en-7-album="Cat album" data-tr-7-album="Kedi albümü">
-    <div class="screen"><img id="shot" src="/img/shots/en-1-sokak.jpg" width="440" height="956" alt="Meowtown: Street corner"></div>
-    <figcaption id="shot-cap"><span data-l="en">Street corner</span><span data-l="tr">Sokak köşesi</span></figcaption>
-  </figure>
   <div class="game-info">
-    <img class="icon" src="/img/meowtown-icon.png" width="96" height="96" alt="">
-    <h2>Meowtown: Cat Clicker</h2>
+    <img class="icon" src="/img/meowtown-icon.png" width="88" height="88" alt="">
+    <h1>Meowtown: Cat Clicker</h1>
     <p class="sub"><span data-l="en">A cozy idle game with cats, for iPhone</span><span data-l="tr">iPhone için kedili, rahatlatıcı bir idle oyun</span></p>
-    <p data-l="en">Pet street cats, earn purrs and build them a home, from a cold sidewalk to a five-star cat hotel. Seventeen cats to find, five places to move into, and nothing to buy: no ads, no account, no internet needed.</p>
-    <p data-l="tr">Sokak kedilerini sev, mırlama topla ve onlara soğuk kaldırımdan beş yıldızlı kedi oteline uzanan bir yuva kur. Bulunacak on yedi kedi, taşınılacak beş mekân var; reklam yok, hesap yok, internet gerekmez.</p>
+    <p data-l="en">Pet street cats, earn purrs and build them a home, from a cold sidewalk to a five-star cat hotel. Seventeen cats to find, five places to move into. No ads, no account, no internet needed.</p>
+    <p data-l="tr">Sokak kedilerini sev, mırlama topla ve onlara soğuk kaldırımdan beş yıldızlı kedi oteline uzanan bir yuva kur. Bulunacak on yedi kedi, taşınılacak beş mekân var. Reklam yok, hesap yok, internet gerekmez.</p>
     <div class="btns">
       <span class="store" aria-disabled="true"><span data-l="en">Coming soon to the App Store</span><span data-l="tr">Yakında App Store'da</span></span>
       <a class="more" href="/meowtown/"><span data-l="en">About the game</span><span data-l="tr">Oyunu tanı</span></a>
     </div>
     <div class="thumbs" role="group" aria-label="Screenshots"><button type="button" data-shot="1-sokak" aria-pressed="true" aria-label="Street corner"><img data-l="en" src="/img/shots/en-1-sokak.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-1-sokak.jpg" alt="" loading="lazy"></button><button type="button" data-shot="2-bahce-esyalar" aria-pressed="false" aria-label="Backyard and items"><img data-l="en" src="/img/shots/en-2-bahce-esyalar.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-2-bahce-esyalar.jpg" alt="" loading="lazy"></button><button type="button" data-shot="3-kafe" aria-pressed="false" aria-label="Cat café"><img data-l="en" src="/img/shots/en-3-kafe.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-3-kafe.jpg" alt="" loading="lazy"></button><button type="button" data-shot="4-sepet" aria-pressed="false" aria-label="A legendary cat"><img data-l="en" src="/img/shots/en-4-sepet.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-4-sepet.jpg" alt="" loading="lazy"></button><button type="button" data-shot="5-cati" aria-pressed="false" aria-label="Rooftop"><img data-l="en" src="/img/shots/en-5-cati.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-5-cati.jpg" alt="" loading="lazy"></button><button type="button" data-shot="6-otel" aria-pressed="false" aria-label="Cat hotel"><img data-l="en" src="/img/shots/en-6-otel.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-6-otel.jpg" alt="" loading="lazy"></button><button type="button" data-shot="7-album" aria-pressed="false" aria-label="Cat album"><img data-l="en" src="/img/shots/en-7-album.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-7-album.jpg" alt="" loading="lazy"></button></div>
   </div>
+  <figure class="phone" data-en-1-sokak="Street corner" data-tr-1-sokak="Sokak köşesi" data-en-2-bahce-esyalar="Backyard and items" data-tr-2-bahce-esyalar="Arka bahçe ve eşyalar" data-en-3-kafe="Cat café" data-tr-3-kafe="Kedi kafe" data-en-4-sepet="A legendary cat" data-tr-4-sepet="Efsanevi bir kedi" data-en-5-cati="Rooftop" data-tr-5-cati="Çatı katı" data-en-6-otel="Cat hotel" data-tr-6-otel="Kedi oteli" data-en-7-album="Cat album" data-tr-7-album="Kedi albümü">
+    <div class="screen"><img id="shot" src="/img/shots/en-1-sokak.jpg" width="440" height="956" alt="Meowtown: Street corner"></div>
+    <figcaption id="shot-cap"><span data-l="en">Street corner</span><span data-l="tr">Sokak köşesi</span></figcaption>
+  </figure>
 </div></section>
-
-<section class="studio"><div class="wrap narrow">
-  <h2><span data-l="en">Say hello</span><span data-l="tr">Merhaba de</span></h2>
-  <p data-l="en">Found a bug, have an idea, or just want to tell us about your cats? We read every message.</p>
-  <p data-l="tr">Bir hata mı buldun, bir fikrin mi var, ya da sadece kedilerini mi anlatmak istiyorsun? Her mesajı okuyoruz.</p>
-  <p><a class="mail" href="mailto:support@cokobik.work">support@cokobik.work</a></p>
+<section class="journey"><div class="wrap">
+  <h2><span data-l="en">From the sidewalk to a cat hotel</span><span data-l="tr">Kaldırımdan kedi oteline</span></h2>
+  <p data-l="en">Your cats start on a cold street corner. Every move brings a new place, new items and new cats to meet.</p>
+  <p data-l="tr">Kedilerin soğuk bir sokak köşesinde başlıyor. Her taşınmada yeni bir mekân, yeni eşyalar ve tanışılacak yeni kediler geliyor.</p>
+</div>
+<div class="strip"><figure>
+  <img class="px" src="/img/mekanlar.png" width="1120" height="384" alt="">
+  <ol><li><span data-l="en">Street corner</span><span data-l="tr">Sokak köşesi</span></li><li><span data-l="en">Backyard</span><span data-l="tr">Arka bahçe</span></li><li><span data-l="en">Cat café</span><span data-l="tr">Kedi kafe</span></li><li><span data-l="en">Rooftop</span><span data-l="tr">Çatı katı</span></li><li><span data-l="en">Cat hotel</span><span data-l="tr">Kedi oteli</span></li></ol>
+</figure></div>
+</section>
+<section class="studio"><div class="wrap studio-row">
+  <img class="px" src="/img/ates.png" width="72" height="72" alt="">
+  <div>
+    <p data-l="en"><b>Çokobik Games</b> is a small studio in Istanbul making cozy pixel-art games. Found a bug, have an idea, or want to tell us about your cats? Write to <a href="mailto:support@cokobik.work">support@cokobik.work</a>.</p>
+    <p data-l="tr"><b>Çokobik Games</b>, İstanbul'da rahatlatıcı piksel oyunlar yapan küçük bir stüdyo. Bir hata mı buldun, bir fikrin mi var, ya da kedilerini mi anlatmak istiyorsun? <a href="mailto:support@cokobik.work">support@cokobik.work</a> adresine yaz.</p>
+  </div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <img class="px" src="/img/ates.png" width="26" height="26" alt="">
   <span>© 2026 Çokobik Games</span>
   <a href="mailto:support@cokobik.work">support@cokobik.work</a>
   <a href="/support/"><span data-l="en">Support</span><span data-l="tr">Destek</span></a>
