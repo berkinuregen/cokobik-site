@@ -52,3 +52,6 @@ html[lang=en] [data-l=en], html[lang=tr] [data-l=tr] { display: revert; }
 .cat.r-epik { border-color: #7a4aa8; } .cat.r-epik small { color: #c9a2f0; }
 .cat.r-efsane { border-color: var(--yel); } .cat.r-efsane small { color: var(--yel); }
 @media (max-width: 600px) { .cats { grid-template-columns: repeat(2, 1fr); } }
+.shots img[data-l] { display: none; }
+html[lang=en] .shots img[data-l=en], html[lang=tr] .shots img[data-l=tr] { display: block; }
+.shots img { border-radius: 18px; }
