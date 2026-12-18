@@ -42,3 +42,13 @@ html[lang=en] [data-l=en], html[lang=tr] [data-l=tr] { display: revert; }
 .shots figcaption { color: var(--muted); font-size: 18px; text-align: center; margin-top: 6px; }
 .shots::-webkit-scrollbar { height: 10px; } .shots::-webkit-scrollbar-thumb { background: var(--line); }
 @media (max-width: 600px) { .card { grid-template-columns: 1fr; } .card img.icon { width: 96px; border-radius: 22px; } .shots figure { flex-basis: 160px; } .shots img { width: 160px; } }
+
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.cat { margin: 0; background: var(--panel); border: 3px solid var(--line); box-shadow: 3px 3px 0 #120b07; padding: 10px 8px 8px; text-align: center; }
+.cat img { width: 96px; height: auto; display: block; margin: 0 auto 4px; }
+.cat b { display: block; font-weight: normal; color: var(--text); font-size: 22px; line-height: 1.1; }
+.cat small { display: block; color: var(--muted); font-size: 17px; }
+.cat.r-nadir { border-color: #3d6f9e; } .cat.r-nadir small { color: #8fc1ec; }
+.cat.r-epik { border-color: #7a4aa8; } .cat.r-epik small { color: #c9a2f0; }
+.cat.r-efsane { border-color: var(--yel); } .cat.r-efsane small { color: var(--yel); }
+@media (max-width: 600px) { .cats { grid-template-columns: repeat(2, 1fr); } }
