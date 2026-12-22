@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#2b3036">
   <title>Park Ustası · Çokobik Games</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f6fd6'/><text x='32' y='47' font-size='42' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>P</text></svg>">
-  <script type="module" crossorigin src="./assets/index-BJYE6knc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DBd-ItoI.css">
+  <script type="module" crossorigin src="./assets/index-CnhURw1b.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DCun5uUn.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -39,15 +39,22 @@
     <p class="gnote">Yeni görevler her gün gece yarısı gelir.</p>
     <div class="btns"><button id="mi-back" class="primary">Tamam</button></div>
   </section>
-  <section id="menu" class="panel" hidden>
-    <div class="logo"><span class="p">P</span><div><h1>Park Ustası</h1><p>Çokobik Games</p></div></div>
+  <section id="home" class="panel home" hidden>
+    <div class="logo big"><span class="p">P</span><div><h1>Park Ustası</h1><p>Çokobik Games</p></div></div>
     <div class="toprow"><p class="total" id="total"></p><p class="coins" id="coins"></p></div>
+    <button id="h-play" class="playbtn"><span class="pl">OYNA</span><span id="h-next" class="sub"></span></button>
+    <button id="h-levels" class="wide">Bölümler</button>
     <div class="toprow"><button id="btn-garage" class="garage-btn">Garaj</button><button id="btn-gacha" class="garage-btn gacha-btn">Kapsül</button><button id="btn-missions" class="garage-btn miss-btn">Görevler<span id="miss-badge" class="badge" hidden></span></button></div>
-    <div id="levels" class="grid"></div>
-    <div class="pager"><button id="pg-prev" class="pg px" aria-label="Önceki"></button><span id="pg-label"></span><button id="pg-next" class="pg px" aria-label="Sonraki"></button></div>
     <div id="cheatbar" class="cheatbar" hidden><span>HİLE MODU</span><button id="ch-coins">+1000 coin</button><button id="ch-off">Kapat</button></div>
     <p class="keys">Ok tuşları / WASD ile sür · Boşluk fren · R yeniden başlat</p>
-    <p class="ver">Prototip v0.14 · 200 bölüm<br>Araç çizimleri: <a href="https://minzinn.itch.io/pixelvehicles" target="_blank" rel="noopener">MinZinn</a> (CC BY 4.0)</p>
+    <p class="ver">Prototip v0.15 · 200 bölüm<br>Araç çizimleri: <a href="https://minzinn.itch.io/pixelvehicles" target="_blank" rel="noopener">MinZinn</a> (CC BY 4.0)</p>
+  </section>
+  <section id="menu" class="panel" hidden>
+    <h2 class="gtitle">Bölümler</h2>
+    <p class="total" id="total2"></p>
+    <div id="levels" class="grid"></div>
+    <div class="pager"><button id="pg-prev" class="pg px" aria-label="Önceki"></button><span id="pg-label"></span><button id="pg-next" class="pg px" aria-label="Sonraki"></button></div>
+    <div class="btns"><button id="m-home" class="primary">Ana menü</button></div>
   </section>
 
   <header id="hud" hidden>
