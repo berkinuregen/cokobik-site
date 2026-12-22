@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#2b3036">
   <title>Park Ustası · Çokobik Games</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232f6fd6'/><text x='32' y='47' font-size='42' font-family='Arial' font-weight='900' fill='white' text-anchor='middle'>P</text></svg>">
-  <script type="module" crossorigin src="./assets/index-Dec8Q4Mp.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-fy2yb822.css">
+  <script type="module" crossorigin src="./assets/index-lsHmanDK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BzpnAWgV.css">
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -26,7 +26,7 @@
     <div id="levels" class="grid"></div>
     <div class="pager"><button id="pg-prev" class="pg px" aria-label="Önceki"></button><span id="pg-label"></span><button id="pg-next" class="pg px" aria-label="Sonraki"></button></div>
     <p class="keys">Ok tuşları / WASD ile sür · Boşluk fren · R yeniden başlat</p>
-    <p class="ver">Prototip v0.9 · 200 bölüm<br>Araç çizimleri: <a href="https://minzinn.itch.io/pixelvehicles" target="_blank" rel="noopener">MinZinn</a> (CC BY 4.0)</p>
+    <p class="ver">Prototip v0.10 · 200 bölüm<br>Araç çizimleri: <a href="https://minzinn.itch.io/pixelvehicles" target="_blank" rel="noopener">MinZinn</a> (CC BY 4.0)</p>
   </section>
 
   <header id="hud" hidden>
@@ -36,12 +36,23 @@
     <div id="hint"></div>
   </header>
 
+  <section id="replay" hidden>
+    <div class="rp-top"><span class="rec"></span><span id="rp-label">TEKRAR</span><span id="rp-time"></span></div>
+    <div class="rp-bar"><div id="rp-fill"></div></div>
+    <div class="rp-btns btns">
+      <button id="rp-close">Kapat</button>
+      <button id="rp-again">Baştan</button>
+      <button id="rp-video" class="primary">Videoyu indir</button>
+    </div>
+    <p id="rp-note"></p>
+  </section>
   <section id="result" class="panel card" hidden><div class="box">
     <h2 id="res-title"></h2>
     <div id="res-stars" class="stars"></div>
     <p id="res-info"></p>
     <div class="btns">
-      <button id="res-retry">Tekrar</button>
+      <button id="res-replay" class="replay-btn">Tekrarı izle</button>
+      <button id="res-retry">Yeniden oyna</button>
       <button id="res-next" class="primary">Sonraki ›</button>
       <button id="res-done" class="primary">Tüm bölümler bitti!</button>
       <button id="res-menu">Bölümler</button>
