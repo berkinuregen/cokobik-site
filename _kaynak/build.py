@@ -20,7 +20,7 @@ PP_SHOTS = [
     ('4-neon', 'Neon city at night', 'Gece neon şehir'),
     ('5-mukemmel', 'A perfect park', 'Mükemmel park'),
     ('6-garaj', 'Your garage', 'Garajın'),
-    ('7-menu', 'Main menu', 'Ana menü'),
+    ('7-serbest', 'Free Ride', 'Serbest Sürüş'),
 ]
 
 SHOTS = [
@@ -185,7 +185,7 @@ def page_meowtown():
 
 def page_pixelparking():
     inner = (SRC / 'pixelparking.html').read_text().replace('<!--ARABALAR-->', cars())
-    return head('Pixel Parking · Çokobik Games', 'Squeeze into tight spots without a scratch. A pixel-art parking game with 300 levels for iPhone.', '/pixelparking/', og='/img/pp/og.png') + '<body>\n' + nav('games') + '<main>\n' + game_block('pixelparking', False) + areas() + f'''<section class="details pixelparking"><div class="wrap">
+    return head('Pixel Parking · Çokobik Games', 'Squeeze into tight spots without a scratch. A pixel-art parking game with 300 levels for iPhone.', '/pixelparking/', og='/img/pp/og.png') + '<body>\n' + nav('games') + '<main>\n' + game_block('pixelparking', False) + (SRC / 'pixelparking-yenilikler.html').read_text() + areas() + f'''<section class="details pixelparking"><div class="wrap">
 {inner}
 </div></section>
 </main>

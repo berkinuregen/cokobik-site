@@ -114,6 +114,20 @@ html[lang=en] .thumbs img[data-l=en], html[lang=tr] .thumbs img[data-l=tr] { dis
 .areas img { display: block; width: 100%; height: auto; border: 6px solid var(--ink); }
 .areas figcaption { margin-top: 12px; text-align: center; font: 26px/1 var(--pixel); }
 
+/* yenilikler */
+.news { padding: 24px 0 72px; }
+.news h3 { font-size: 44px; color: var(--flame); margin: 6px 0 14px; }
+.news p { max-width: 60ch; margin: 0 0 18px; }
+.news .tarih { font: 24px/1 var(--pixel); color: var(--muted); margin: 0; }
+.news ul { padding-left: 24px; margin: 0; list-style: square; max-width: 62ch; }
+.news li { margin: 0 0 10px; } .news li::marker { color: var(--ember); } .news li b { font-weight: 600; color: var(--flame); }
+.son { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; margin-top: 34px; }
+.son figure { margin: 0; } .son img { width: 100%; height: auto; border: 8px solid var(--ink); }
+html[lang=en] .son img[data-l=en], html[lang=tr] .son img[data-l=tr] { display: block; }
+.son figcaption { margin-top: 12px; text-align: center; font: 26px/1 var(--pixel); }
+.once { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 56px; padding-top: 40px; border-top: 8px solid var(--cizgi); }
+.once h3 { font-size: 36px; }
+
 /* ayrıntılar */
 .details { padding: 0 0 80px; }
 .details h2, .prose h2 { font-size: 44px; margin: 52px 0 16px; color: var(--flame); }
@@ -156,6 +170,7 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24p
   .bay { order: 2; margin-top: 44px; max-width: 350px; padding-left: 35px; padding-right: 35px; }
   .meowtown .ustu { left: 120px; } .pixelparking .ustu { left: 80px; }
   .areas { grid-template-columns: repeat(2, 1fr); }
+  .son, .once { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
