@@ -173,7 +173,7 @@ HERO = f'''<section class="sahne"><h1 class="gizli">Çokobik Games</h1>
 '''
 
 def page_index():
-    return head('Çokobik Games', 'Small, cozy pixel-art games. Meowtown and Pixel Parking are coming soon to iPhone.', '/', f'\n<script src="{v("sahne.js")}" defer></script>') + '<body class="ana">\n' + nav('games') + '<main>\n' + HERO + game_block('meowtown', True) + journey() + game_block('pixelparking', True, False) + STUDIO + '</main>\n' + FOOT
+    return head('Çokobik Games', 'Small, cozy pixel-art games. Meowtown and Pixel Parking are coming soon to iPhone.', '/', f'\n<script src="{v("sahne.js")}" defer></script>') + '<body class="ana">\n' + nav('games') + '<main>\n' + HERO + '<div class="ikili">\n' + game_block('meowtown', True) + game_block('pixelparking', True, False) + '</div>\n' + STUDIO + '</main>\n' + FOOT
 
 def page_meowtown():
     inner = (SRC / 'meowtown.html').read_text()

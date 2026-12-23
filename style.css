@@ -64,8 +64,6 @@ h2 { font-size: clamp(42px, 5vw, 64px); }
 .ana .game.meowtown::before { background-image: url(/img/sahne/kenar-cim.png); }
 .game.pixelparking::before { background: url(/img/sahne/bordur.png) 0 0 / 96px 32px; top: 0; }
 .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 56px; align-items: center; }
-.ana .pixelparking .game-grid { grid-template-columns: 390px minmax(0, 1fr); }
-.ana .pixelparking .bay { order: -1; }
 .game-info .icon { display: block; width: 96px; height: 96px; clip-path: var(--kose); image-rendering: pixelated; margin-bottom: 20px; }
 .game-info .sub { color: var(--flame); font: 30px/1.05 var(--pixel); margin: 14px 0 16px; }
 .game-info p { max-width: 56ch; }
@@ -77,6 +75,19 @@ h2 { font-size: clamp(42px, 5vw, 64px); }
 .thumbs button:hover img, .thumbs button[aria-pressed=true] img { opacity: 1; }
 .thumbs button[aria-pressed=true] { background: var(--flame); }
 html[lang=en] .thumbs img[data-l=en], html[lang=tr] .thumbs img[data-l=tr] { display: block; }
+
+/* ana sayfa: iki oyun yan yana, satırları aynı hizada */
+@media (min-width: 961px) {
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(7, auto); }
+  .ikili .game { display: grid; grid-row: span 7; grid-template-rows: subgrid; padding: 84px 40px 72px; }
+  .ikili .game-grid { display: grid; grid-row: span 7; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; max-width: 520px; padding: 0; align-items: start; }
+  .ikili .game-info { display: contents; }
+  .ikili .game-info > * { justify-self: start; }
+  .ikili .game-info .thumbs { justify-self: stretch; }
+  .ikili .btns { gap: 12px; } .ikili .store { font-size: 24px; padding: 13px 16px; } .ikili .btn { font-size: 28px; padding: 13px 20px 19px; }
+  .ikili .bay { margin-top: 48px; }
+  .ikili h2 { font-size: clamp(42px, 4.4vw, 58px); }
+}
 
 /* telefon ve üstündekiler */
 .bay { position: relative; justify-self: center; width: 100%; max-width: 390px; padding: 76px 45px 22px; }
@@ -139,10 +150,10 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24p
 
 @media (max-width: 960px) {
   .game { padding: 64px 0 56px; }
-  .game-grid, .ana .pixelparking .game-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .game-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .game-info { display: contents; } .game-info > * { grid-column: 1; justify-self: start; }
   .thumbs { order: 1; justify-self: stretch; max-width: none; }
-  .bay, .ana .pixelparking .bay { order: 2; margin-top: 44px; max-width: 350px; padding-left: 35px; padding-right: 35px; }
+  .bay { order: 2; margin-top: 44px; max-width: 350px; padding-left: 35px; padding-right: 35px; }
   .meowtown .ustu { left: 120px; } .pixelparking .ustu { left: 80px; }
   .areas { grid-template-columns: repeat(2, 1fr); }
 }
