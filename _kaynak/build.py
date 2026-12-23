@@ -164,7 +164,8 @@ STUDIO = f'''<section class="studio"><div class="wrap studio-row">
 SAHNE_V = hashlib.sha1(b''.join(f.read_bytes() for f in sorted((ROOT / 'img/sahne').glob('*.png')))).hexdigest()[:8]
 
 HERO = f'''<section class="sahne"><h1 class="gizli">Çokobik Games</h1>
-  <canvas id="sahne" data-v="{SAHNE_V}" role="img" aria-label="Cats and a pink car around a campfire by a lake"></canvas>
+  <div class="kare"><canvas id="sahne" data-v="{SAHNE_V}" role="img" aria-label="Cats and a pink car around a campfire by a lake"></canvas>
+  <button class="oynat" id="oynat" type="button" hidden><i aria-hidden="true"></i><span class="ac">{L('Play animation', 'Canlandır')}</span><span class="kapa gizli">{L('Pause animation', 'Animasyonu durdur')}</span></button></div>
   <div class="giris"><div class="wrap">
     <p>{L('Small pixel games to warm up with', 'İçini ısıtan küçük piksel oyunlar')}</p>
     <div class="btns"><a class="btn" href="/meowtown/">Meowtown</a><a class="btn pembe" href="/pixelparking/">Pixel Parking</a></div>

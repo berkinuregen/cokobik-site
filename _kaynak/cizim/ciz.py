@@ -237,7 +237,7 @@ def bg():
 bg()
 # ---- kediler (Meowtown'dan) ----
 K='/Volumes/Storage/Claude/cokobik-games/oyunlar/meowtown/public/assets/'
-for c,a in (('sarman','sit'),('sarman','meow'),('siyah','sleep'),('siyam','lick'),('siyam','meow'),('altin','idle'),('altin','meow'),('beyaz','lay'),('beyaz','meow')):
+for c,a in (('sarman','sit'),('sarman','meow'),('sarman','walk'),('altin','walk'),('siyah','sleep'),('siyam','lick'),('siyam','meow'),('altin','idle'),('altin','meow'),('beyaz','lay'),('beyaz','meow')):
     Image.open(K+f'cats/{c}/{a}.png').save(OUT+f'{c}-{a}.png', optimize=True)
 
 # ---- sayfa dokuları ----
