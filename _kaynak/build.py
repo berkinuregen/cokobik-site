@@ -13,6 +13,16 @@ def v(name):
 def L(en, tr):
     return f'<span data-l="en">{en}</span><span data-l="tr">{tr}</span>'
 
+PP_SHOTS = [
+    ('1-feribot', 'Onto the ferry', 'Feribota binerken'),
+    ('2-meydan', 'Beach square', 'Sahil meydanı'),
+    ('3-kar', 'Snow delivery', 'Karda teslimat'),
+    ('4-neon', 'Neon city at night', 'Gece neon şehir'),
+    ('5-mukemmel', 'A perfect park', 'Mükemmel park'),
+    ('6-garaj', 'Your garage', 'Garajın'),
+    ('7-menu', 'Main menu', 'Ana menü'),
+]
+
 SHOTS = [
     ('1-sokak', 'Street corner', 'Sokak köşesi'),
     ('2-bahce-esyalar', 'Backyard and items', 'Arka bahçe ve eşyalar'),
@@ -23,7 +33,7 @@ SHOTS = [
     ('7-album', 'Cat album', 'Kedi albümü'),
 ]
 
-def head(title, desc, url, extra=''):
+def head(title, desc, url, extra='', og='/img/og.png'):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +43,7 @@ def head(title, desc, url, extra=''):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://cokobik.work/img/og.png">
+<meta property="og:image" content="https://cokobik.work{og}">
 <meta property="og:url" content="https://cokobik.work{url}">
 <meta name="theme-color" content="#0c1410">
 <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -64,28 +74,42 @@ FOOT = f'''<footer><div class="wrap">
 </html>
 '''
 
-def game_block(more):
+GAMES = {
+    'meowtown': dict(
+        name='Meowtown', title='Meowtown: Cat Clicker', icon='/img/meowtown-icon.png', dir='/img/shots/', shots=SHOTS,
+        sub=('A cozy idle game with cats, for iPhone', 'iPhone için kedili, rahatlatıcı bir idle oyun'),
+        text=('Pet street cats, earn purrs and build them a home, from a cold sidewalk to a five-star cat hotel. Seventeen cats to find, five places to move into. No ads, no account, no internet needed.',
+              'Sokak kedilerini sev, mırlama topla ve onlara soğuk kaldırımdan beş yıldızlı kedi oteline uzanan bir yuva kur. Bulunacak on yedi kedi, taşınılacak beş mekân var. Reklam yok, hesap yok, internet gerekmez.')),
+    'pixelparking': dict(
+        name='Pixel Parking', title='Pixel Parking', icon='/img/pp/icon.png', dir='/img/pp/shots/', shots=PP_SHOTS,
+        sub=('A pixel-art parking game, for iPhone', 'iPhone için piksel park oyunu'),
+        text=('Squeeze into tight spots, back into garages and drive onto a ferry without a scratch. 300 short levels in ten areas, from a sunny beach to a neon city, and sixteen cars to collect. No ads, no account, no internet needed.',
+              'Dar yerlere sığ, garaja geri geri gir, feribota tek çizik almadan bin. Güneşli sahilden neon şehre on bölgede 300 kısa bölüm ve toplanacak on altı araba var. Reklam yok, hesap yok, internet gerekmez.')),
+}
+
+def game_block(key, more, first=True):
+    g = GAMES[key]; SHOTS = g['shots']; d = g['dir']; i0, e0, t0 = SHOTS[0]; h = 'h1' if first else 'h2'
     thumbs = ''.join(
         f'<button type="button" data-shot="{i}" aria-pressed="{"true" if n == 0 else "false"}" aria-label="{e}">'
-        f'<img data-l="en" src="/img/shots/en-{i}.jpg" alt="" loading="lazy"><img data-l="tr" src="/img/shots/tr-{i}.jpg" alt="" loading="lazy"></button>'
+        f'<img data-l="en" src="{d}en-{i}.jpg" alt="" loading="lazy"><img data-l="tr" src="{d}tr-{i}.jpg" alt="" loading="lazy"></button>'
         for n, (i, e, t) in enumerate(SHOTS))
     caps = ' '.join(f'data-en-{i}="{e}" data-tr-{i}="{t}"' for i, e, t in SHOTS)
-    return f'''<section class="game" id="oyunlar"><div class="wrap game-grid">
+    return f'''<section class="game" id="{"oyunlar" if first else key}"><div class="wrap game-grid">
   <div class="game-info">
-    <img class="icon" src="/img/meowtown-icon.png" width="88" height="88" alt="">
-    <h1>Meowtown: Cat Clicker</h1>
-    <p class="sub">{L('A cozy idle game with cats, for iPhone', 'iPhone için kedili, rahatlatıcı bir idle oyun')}</p>
-    <p data-l="en">Pet street cats, earn purrs and build them a home, from a cold sidewalk to a five-star cat hotel. Seventeen cats to find, five places to move into. No ads, no account, no internet needed.</p>
-    <p data-l="tr">Sokak kedilerini sev, mırlama topla ve onlara soğuk kaldırımdan beş yıldızlı kedi oteline uzanan bir yuva kur. Bulunacak on yedi kedi, taşınılacak beş mekân var. Reklam yok, hesap yok, internet gerekmez.</p>
+    <img class="icon" src="{g["icon"]}" width="88" height="88" alt="">
+    <{h}>{g["title"]}</{h}>
+    <p class="sub">{L(*g['sub'])}</p>
+    <p data-l="en">{g['text'][0]}</p>
+    <p data-l="tr">{g['text'][1]}</p>
     <div class="btns">
       <span class="store" aria-disabled="true">{L('Coming soon to the App Store', "Yakında App Store'da")}</span>
-      {f'<a class="more" href="/meowtown/">{L("About the game", "Oyunu tanı")}</a>' if more else ''}
+      {f'<a class="more" href="/{key}/">{L("About the game", "Oyunu tanı")}</a>' if more else ''}
     </div>
     <div class="thumbs" role="group" aria-label="Screenshots">{thumbs}</div>
   </div>
-  <figure class="phone" {caps}>
-    <div class="screen"><img id="shot" src="/img/shots/en-1-sokak.jpg" width="440" height="956" alt="Meowtown: Street corner"></div>
-    <figcaption id="shot-cap">{L('Street corner', 'Sokak köşesi')}</figcaption>
+  <figure class="phone" data-name="{g["name"]}" data-dir="{d}" {caps}>
+    <div class="screen"><img class="shot" src="{d}en-{i0}.jpg" width="440" height="956" alt="{g["name"]}: {e0}"></div>
+    <figcaption>{L(e0, t0)}</figcaption>
   </figure>
 </div></section>
 '''
@@ -106,6 +130,28 @@ def journey():
 </section>
 '''
 
+AREAS = [('sehir', 'City', 'Şehir'), ('sahil', 'Beach', 'Sahil'), ('koy', 'Village', 'Köy'), ('sonbahar', 'Autumn', 'Sonbahar'), ('liman', 'Harbour', 'Liman'),
+         ('dag', 'Mountain', 'Dağ'), ('santiye', 'Building site', 'Şantiye'), ('col', 'Desert', 'Çöl'), ('havaalani', 'Airport', 'Havaalanı'), ('neon', 'Neon city', 'Neon şehir')]
+
+def areas():
+    figs = ''.join(f'<figure><img src="/img/pp/bolge/{i}.jpg" width="440" height="330" loading="lazy" alt=""><figcaption>{L(e, t)}</figcaption></figure>' for i, e, t in AREAS)
+    return f'''<section class="journey"><div class="wrap">
+  <h2>{L('Ten areas to park in', 'Park edilecek on bölge')}</h2>
+  <p data-l="en">Every ten levels take you somewhere new, with its own roads, scenery and weather. Night, rain and snow change how a place feels.</p>
+  <p data-l="tr">Her on bölümde yeni bir yere gidiyorsun. Her bölgenin yolları, manzarası ve havası farklı; gece, yağmur ve kar da işin içinde.</p>
+  <div class="areas">{figs}</div>
+</div></section>
+'''
+
+R_NAMES = {'yaygin': ('Common', 'Yaygın'), 'nadir': ('Rare', 'Nadir'), 'epik': ('Epic', 'Epik'), 'efsane': ('Legendary', 'Efsane')}
+PP_CARS = [('sport', 'Sport', 'Spor', 'epik'), ('melocar', 'Melocar', 'Melocar', 'efsane'), ('sedan', 'Sedan', 'Sedan', 'yaygin'), ('hatchback', 'Hatchback', 'Hatchback', 'yaygin'),
+           ('coupe', 'Coupe', 'Coupe', 'yaygin'), ('wagon', 'Wagon', 'Station', 'yaygin'), ('van', 'Van', 'Van', 'yaygin'), ('suv', 'SUV', 'SUV', 'yaygin'), ('pickup', 'Pickup', 'Pikap', 'yaygin'),
+           ('minivan', 'Minivan', 'Minivan', 'yaygin'), ('taxi', 'Taxi', 'Taksi', 'nadir'), ('police', 'Police', 'Polis', 'nadir'), ('luxury', 'Luxury', 'Lüks', 'nadir'),
+           ('muscle', 'Muscle', 'Muscle', 'epik'), ('supercar', 'Supercar', 'Süper Araba', 'epik'), ('goldmelo', 'Golden Melocar', 'Altın Melocar', 'efsane')]
+
+def cars():
+    return '<div class="cats cars">' + ''.join(f'<figure class="cat r-{r}"><img class="px" loading="lazy" src="/img/pp/araba/{i}.png" alt=""><figcaption><b>{L(e, t)}</b><small>{L(*R_NAMES[r])}</small></figcaption></figure>' for i, e, t, r in PP_CARS) + '</div>'
+
 STUDIO = f'''<section class="studio"><div class="wrap studio-row">
   <img class="px" src="/img/ates.png" width="72" height="72" alt="">
   <div>
@@ -116,11 +162,19 @@ STUDIO = f'''<section class="studio"><div class="wrap studio-row">
 '''
 
 def page_index():
-    return head('Çokobik Games', 'Small, cozy pixel-art games from Istanbul. Our first game, Meowtown, is coming soon to iPhone.', '/') + '<body>\n' + nav('games') + '<main>\n' + game_block(True) + journey() + STUDIO + '</main>\n' + FOOT
+    return head('Çokobik Games', 'Small, cozy pixel-art games from Istanbul. Meowtown and Pixel Parking are coming soon to iPhone.', '/') + '<body>\n' + nav('games') + '<main>\n' + game_block('meowtown', True) + journey() + game_block('pixelparking', True, False) + STUDIO + '</main>\n' + FOOT
 
 def page_meowtown():
     inner = (SRC / 'meowtown.html').read_text()
-    return head('Meowtown: Cat Clicker · Çokobik Games', 'Pet street cats, earn purrs and build them a home. A cozy idle game for iPhone.', '/meowtown/') + '<body>\n' + nav('games') + '<main>\n' + game_block(False) + journey() + f'''<section class="details"><div class="wrap">
+    return head('Meowtown: Cat Clicker · Çokobik Games', 'Pet street cats, earn purrs and build them a home. A cozy idle game for iPhone.', '/meowtown/') + '<body>\n' + nav('games') + '<main>\n' + game_block('meowtown', False) + journey() + f'''<section class="details"><div class="wrap">
+{inner}
+</div></section>
+</main>
+''' + FOOT
+
+def page_pixelparking():
+    inner = (SRC / 'pixelparking.html').read_text().replace('<!--ARABALAR-->', cars())
+    return head('Pixel Parking · Çokobik Games', 'Squeeze into tight spots without a scratch. A pixel-art parking game with 300 levels for iPhone.', '/pixelparking/', og='/img/pp/og.png') + '<body>\n' + nav('games') + '<main>\n' + game_block('pixelparking', False) + areas() + f'''<section class="details"><div class="wrap">
 {inner}
 </div></section>
 </main>
@@ -132,6 +186,7 @@ def page_prose(name, key, title, desc):
 
 (ROOT / 'index.html').write_text(page_index())
 (ROOT / 'meowtown/index.html').write_text(page_meowtown())
-(ROOT / 'support/index.html').write_text(page_prose('support', 'support', 'Support · Çokobik Games', 'Help and contact for Çokobik Games and Meowtown.'))
+(ROOT / 'pixelparking/index.html').write_text(page_pixelparking())
+(ROOT / 'support/index.html').write_text(page_prose('support', 'support', 'Support · Çokobik Games', 'Help and contact for Çokobik Games, Meowtown and Pixel Parking.'))
 (ROOT / 'privacy/index.html').write_text(page_prose('privacy', 'privacy', 'Privacy Policy · Çokobik Games', 'Çokobik Games collects no personal data.'))
 print('ok')
