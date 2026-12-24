@@ -16,11 +16,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="./img/simge.png">
 <link rel="apple-touch-icon" href="./img/simge.png">
-  <script type="module" crossorigin src="./assets/index-gpXZIcVK.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DGmr3eZg.css">
+  <script type="module" crossorigin src="./assets/index-CQc8SbgL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJsaj3uq.css">
 </head>
 <body>
-<div id="app">
+<div id="app" class="kapali">
   <canvas id="cv" role="img" aria-label="Melis Bebek kulisinde. Sevmek için dokun."></canvas>
   <header id="top">
     <div class="row"><h1>Melis Bebek</h1><span id="coins" class="coins"></span><button id="b-set" class="ic" aria-label="Ayarlar">≡</button></div>
@@ -38,10 +38,13 @@
   <section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="in"><div class="hd"><h2 id="sh-t"></h2><button id="sh-x" class="ic" aria-label="Kapat">✕</button></div><div id="sh-b"></div></div></section>
   <div id="stage" hidden>
     <div class="shead"><div><b id="st-n"></b><span id="st-c"></span></div><b id="st-s">0</b><button id="st-x" class="ic" aria-label="Duraklat">II</button></div>
+    <div id="st-w" hidden></div>
+    <div id="st-i" hidden></div>
     <p id="st-j" aria-live="off"></p>
     <div id="lanes"><button data-l="0" aria-label="1. tuş"></button><button data-l="1" aria-label="2. tuş"></button><button data-l="2" aria-label="3. tuş"></button><button data-l="3" aria-label="4. tuş"></button></div>
     <div id="st-p" class="mid" hidden><div class="card"><h2>Ara verdik</h2><button id="st-go" class="big">Devam et</button><button id="st-out">Sahneden in</button></div></div>
   </div>
+  <div id="intro"><h2 class="logo">Melis<br>Bebek</h2><p>Kuliste seni bekleyen biri var</p><button id="open" class="big" disabled>Perdeyi aç</button><small>Çokobik Games</small></div>
   <div id="toast" role="status" hidden></div>
 </div>
 </body>
