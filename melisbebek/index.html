@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Melis Bebek</title>
-<meta name="description" content="Kulisinde yaşayan, sahneye çıkmaya bayılan piksel bir sanal bebek.">
+<meta name="description" content="Sahneye çıkmaya ve gezmeye bayılan piksel bir sanal bebek.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Melis Bebek">
-<meta property="og:description" content="Kulisinde yaşayan, sahneye çıkmaya bayılan piksel bir sanal bebek.">
+<meta property="og:description" content="Sahneye çıkmaya ve gezmeye bayılan piksel bir sanal bebek.">
 <meta property="og:image" content="https://cokobik.work/melisbebek/img/og.png">
 <meta name="theme-color" content="#241722">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,25 +16,27 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="./img/simge.png">
 <link rel="apple-touch-icon" href="./img/simge.png">
-  <script type="module" crossorigin src="./assets/index-DHwnUgFS.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/draw-hiXt-KIC.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Dt3C8Ouc.css">
+  <script type="module" crossorigin src="./assets/index-Bw1EiIhM.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/ekler-CHNHBWbV.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DR7SJhT5.css">
 </head>
 <body>
 <div id="app" class="kapali">
-  <canvas id="cv" role="img" aria-label="Melis Bebek kulisinde. Sevmek için dokun."></canvas>
+  <canvas id="cv" role="img" aria-label="Melis Bebek ve kedileri. Sevmek için dokun."></canvas>
   <header id="top">
     <div class="row"><h1>Melis Bebek</h1><span id="coins" class="coins"></span><button id="b-set" class="ic" aria-label="Ayarlar"><svg viewBox="0 0 11 11" width="26" height="26" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M4 0h3v2h1v-1h2v2h-1v1h2v3h-2v1h1v2h-2v-1h-1v2h-3v-2h-1v1h-2v-2h1v-1h-2v-3h2v-1h-1v-2h2v1h1zM4 4v3h3v-3z" fill-rule="evenodd"/></svg></button></div>
     <p id="day"></p>
     <div id="bars"></div>
+    <button id="b-gez" class="yan" data-p="gez" style="--c:#1f6f5c;--l:#134a3d"><svg viewBox="0 0 9 11" width="18" height="22" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M2 0h5v1h1v1h1v4h-1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h-1v-4h1v-1h1zM3 3v3h3v-3z" fill-rule="evenodd"/></svg>Gez</button>
+    <button id="b-sleep" class="yan" style="--c:#3a4a6b;--l:#26324b"><svg viewBox="0 0 9 9" width="20" height="20" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h2v1h-1v1h-1v3h1v1h1v1h3v-1h1v1h-1v1h-1v1h-4v-1h-1v-1h-1v-1h-1v-3h1v-1h1v-1h1z"/></svg><span>Uyut</span></button>
   </header>
   <p id="say" hidden></p>
   <nav id="dock">
     <button data-p="food" style="--c:#b0521a;--l:#7c3710">Besle</button>
     <button data-p="songs" style="--c:#c0182f;--l:#7f0f20">Sahne</button>
+    <button data-p="oyna" style="--c:#1f7a4a;--l:#12502f">Oyna</button>
     <button data-p="kits" style="--c:#5a5fb0;--l:#3c4080">Dolap</button>
-    <button id="b-sleep" style="--c:#3a4a6b;--l:#26324b">Uyut</button>
-    <button data-p="diary" style="--c:#a03e62;--l:#74294a">Günlük</button>
+    <button data-p="diary" style="--c:#a03e62;--l:#74294a">Defter</button>
   </nav>
   <section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="in"><div class="hd" id="sh-h"><h2 id="sh-t"></h2><button id="sh-x" class="ic" aria-label="Kapat">✕</button></div><div id="sh-b"></div></div></section>
   <div id="stage" hidden>
@@ -45,7 +47,7 @@
     <div id="lanes"><button data-l="0" aria-label="1. tuş"></button><button data-l="1" aria-label="2. tuş"></button><button data-l="2" aria-label="3. tuş"></button><button data-l="3" aria-label="4. tuş"></button></div>
     <div id="st-p" class="mid" hidden><div class="card"><h2>Ara verdik</h2><button id="st-go" class="big">Devam et</button><button id="st-re">Baştan başla</button><button id="st-out">Sahneden in</button></div></div>
   </div>
-  <div id="intro"><h2 class="logo">Melis<br>Bebek</h2><p>Kuliste seni bekleyen biri var</p><button id="open" class="big" disabled>Perdeyi aç</button><small>Çokobik Games</small></div>
+  <div id="intro"><h2 class="logo">Melis<br>Bebek</h2><p>İçeride seni bekleyen biri var</p><button id="open" class="big" disabled>Perdeyi aç</button><small>Çokobik Games</small></div>
   <div id="toast" role="status" hidden></div>
 </div>
 </body>

@@ -7,18 +7,18 @@
 <meta name="description" content="Melis Bebek oyunundaki bütün çizimler ve oyunun nasıl işlediği.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Melis Bebek: çizimler ve özellikler">
-<meta property="og:description" content="Beş yaş, bütün kıyafetler, bütün sahneler ve iki sarman kedi.">
+<meta property="og:description" content="Beş yaş, bütün kıyafetler, yaşadığı yerler, sahneler ve kediler.">
 <meta property="og:image" content="https://cokobik.work/melisbebek/img/og.png">
 <meta name="theme-color" content="#241722">
 <link rel="icon" type="image/png" href="../img/simge.png">
-  <script type="module" crossorigin src="../assets/index-CiMa7E-W.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/draw-hiXt-KIC.js">
-  <link rel="stylesheet" crossorigin href="../assets/index-CLyQvLPB.css">
+  <script type="module" crossorigin src="../assets/index-C4HLuheL.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/ekler-CHNHBWbV.js">
+  <link rel="stylesheet" crossorigin href="../assets/index-Dx1Tl91L.css">
 </head>
 <body>
 <header id="kulis">
-  <canvas id="oda" role="img" aria-label="Melis Bebek kulisinde, iki sarman kedisiyle. Sevmek için dokun."></canvas>
-  <div class="ad"><h1>Melis<br>Bebek</h1><p>Kulisinde yaşayan, sahneye çıkmaya bayılan bir sanal bebek. Şarkıcı Melis Karaduman için yapıldı.</p><a class="btn" href="../">Oyunu aç</a></div>
+  <canvas id="oda" role="img" aria-label="Melis Bebek, iki sarman kedisiyle. Sevmek için dokun."></canvas>
+  <div class="ad"><h1>Melis<br>Bebek</h1><p>Sahneye çıkmaya ve gezmeye bayılan bir sanal bebek. Şarkıcı Melis Karaduman için yapıldı.</p><a class="btn" href="../">Oyunu aç</a></div>
 </header>
 <main>
   <section>
@@ -38,9 +38,14 @@
     <div id="dolap" class="sira"></div>
   </section>
   <section class="genis">
+    <h2>Yaşadığı yerler</h2>
+    <p class="lead">Kulis artık tek ev değil. Dokuz yer baştan açık, gökyüzü gerçek saate göre değişir. Her yerde günde bir kez bir hatıra parlar.</p>
+    <div id="yerler" class="izgara"></div>
+  </section>
+  <section class="genis">
     <h2>Sahneler</h2>
-    <p class="lead">Küçük bir kafeden arenaya uzanan bir turne. Her şarkının kendi sahnesi var ve hepsi baştan açık.</p>
-    <div id="sahneler"></div>
+    <p class="lead">Küçük bir kafeden arenaya uzanan bir turne. <span id="sarkin"></span> şarkının hepsi baştan açık.</p>
+    <div id="sahneler" class="izgara"></div>
   </section>
   <section class="konser">
     <div><h2>Konser</h2>
@@ -57,11 +62,27 @@
   </section>
   <section>
     <h2>Eksen ve Kirve</h2>
-    <p class="lead">Kulisin iki sarmanı. Gezer, oturur, kestirir, Melis uyuyunca onlar da kıvrılır. Dokununca adlarını söylerler.</p>
+    <p class="lead">Evin iki sarmanı. Gezer, oturur, kestirir, Melis uyuyunca onlar da kıvrılır. Dokununca adlarını söylerler.</p>
     <div id="kediler"></div>
   </section>
   <section>
-    <h2>Kulis mutfağı</h2>
+    <h2>Misafir kediler</h2>
+    <p class="lead">Kapı 20 dakikada bir aralanır. Yere koyduğun mama, yumak, kutu ya da minder kimin geleceğini değiştirir.</p>
+    <div id="misafirler" class="sira"></div>
+  </section>
+  <section>
+    <h2>Oyunlar</h2>
+    <p class="lead">Dört kısa oyun ve bir matematik ödevi. Üçü coin kazandırır, Müzik Kutusu yalnız keyif içindir.</p>
+    <div id="oyunlar" class="sira"></div>
+  </section>
+  <section>
+    <h2>Albüm</h2>
+    <p class="lead">Kalıcı hedeflere ulaştıkça çıkartma, gezdikçe hatıra birikir.</p>
+    <div id="cikartma" class="sira"></div>
+    <div id="hatira" class="sira"></div>
+  </section>
+  <section>
+    <h2>Mutfak</h2>
     <p class="lead">Elma ve su bedava, gerisi konser ve ödev parasıyla alınır.</p>
     <div id="yemekler" class="sira"></div>
   </section>
@@ -72,6 +93,9 @@
       <dt>Sevmek</dt><dd>Melis'e dokununca güler, neşesi artar.</dd>
       <dt>Uyku</dt><dd>Işıklar kısılır, pijamasını giyer. Enerjisi dolunca kendi uyanır.</dd>
       <dt>Matematik ödevi</dt><dd>Beş soruluk ödevde her doğru cevap 4 coin kazandırır.</dd>
+      <dt>Günün görevleri</dt><dd>Her gün üç küçük görev, her biri 15 coin. Kaçırmanın cezası yok.</dd>
+      <dt>Tatil</dt><dd>Ayarlardan açınca sen dönene kadar kimse acıkmaz.</dd>
+      <dt>Yedek kodu</dt><dd>Kaydını bir koda çevirip başka cihazda geri yükleyebilirsin.</dd>
       <dt>Günlük</dt><dd>Her yeni gün Melis'ten bir not ve 25 coin hediye gelir.</dd>
       <dt>Ayarlar</dt><dd>Büyük yazı, nota hızı, ses ve gecikme ayarı.</dd>
       <dt>Gizlilik</dt><dd>Kayıt yalnız senin cihazında durur, hiçbir veri toplanmaz.</dd>
