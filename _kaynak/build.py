@@ -201,6 +201,4 @@ def page_prose(name, key, title, desc):
 (ROOT / 'pixelparking/index.html').write_text(page_pixelparking())
 (ROOT / 'support/index.html').write_text(page_prose('support', 'support', 'Support · Çokobik Games', 'Help and contact for Çokobik Games, Meowtown and Pixel Parking.'))
 (ROOT / 'privacy/index.html').write_text(page_prose('privacy', 'privacy', 'Privacy Policy · Çokobik Games', 'Çokobik Games collects no personal data.'))
-# Taslak sayfa: ana sayfadan bağlantı yok, arama motorlarına kapalı
-(ROOT / 'melisbebek/index.html').write_text(page_prose('melisbebek', 'games', 'Melis Bebek · Çokobik Games', 'A pixel virtual pet in the making.').replace('<link rel="icon"', '<meta name="robots" content="noindex">\n<link rel="icon"', 1))
 print('ok')
