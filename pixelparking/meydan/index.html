@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- cokobik.work/pixelparking/meydan/ : oyundan paylaşılan meydan okuma bağlantısının açıldığı sayfa.
+     Kod adresin # kısmındadır, sunucuya gitmez. Sayfa kodu yalnızca biçim olarak denetler, içeriğini oyun denetler. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Parking · Çokobik Games</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A friend challenged you. Can you park faster?">
+<meta property="og:title" content="Pixel Parking: can you beat me?">
+<meta property="og:description" content="A friend challenged you. Can you park faster?">
+<meta property="og:image" content="https://cokobik.work/img/pp/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1440">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<style>
+@font-face { font-family: 'Jersey 15'; src: url('/fonts/Jersey15-Regular.ttf') format('truetype'); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #1a1440; color-scheme: dark; }
+body { min-height: 100svh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom)); color: #fff1d0; font: 400 24px/1.25 'Jersey 15', ui-monospace, monospace; }
+main { width: 100%; max-width: 400px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+img { image-rendering: pixelated; width: 96px; height: 96px; }
+h1 { font-weight: 400; font-size: 46px; line-height: .95; text-shadow: 0 4px 0 #160f2e; text-wrap: balance; }
+p { color: #cdbfe6; text-wrap: balance; }
+.b { display: block; width: 100%; min-height: 56px; padding: 14px 16px 12px; border: 0; font: inherit; font-size: 28px; line-height: 1; text-decoration: none; cursor: pointer; color: #1a1440; background: #fff1d0; box-shadow: inset 0 -5px 0 #cdb98c; }
+.b.go { color: #fff; background: #3fbf72; box-shadow: inset 0 -5px 0 #268a4e; text-shadow: 0 2px 0 #1c6a3b; font-size: 34px; }
+.b:active { transform: translateY(3px); } .b:focus-visible { outline: 4px solid #ffc53d; outline-offset: 3px; }
+small { font-size: 20px; color: #cdbfe6; } [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/img/pp/icon.png" width="96" height="96" alt="Pixel Parking">
+  <h1 id="h"></h1>
+  <p id="p"></p>
+  <a class="b go" id="ac" hidden></a>
+  <button class="b" id="kop" type="button" hidden></button>
+  <small id="s" role="status"></small>
+</main>
+<script>
+(function () {
+  // başlık | açıklama | oyunda aç | kodu kopyala | kopyalandı | kopyalanamadı | bozuk bağlantı
+  var T = {
+    en: ['Can you beat me?', 'A friend sent you a run to beat. Open it in Pixel Parking and race their ghost.', 'Open in game', 'Copy code', 'Copied. In the game, go to Friends and paste it.', 'Couldn’t copy. Copy the whole message instead.', 'This link is incomplete. Ask your friend to send it again.'],
+    tr: ['Beni geçebilir misin?', 'Arkadaşın sana bir sürüş yolladı. Pixel Parking’de aç, hayaletiyle yarış.', 'Oyunda aç', 'Kodu kopyala', 'Kopyalandı. Oyunda Arkadaşlar’a gir ve yapıştır.', 'Kopyalanamadı. Mesajın tamamını kopyala.', 'Bu bağlantı eksik. Arkadaşın yeniden yollasın.'],
+    es: ['¿Puedes superarme?', 'Un amigo te ha enviado su recorrido. Ábrelo en Pixel Parking y compite contra su fantasma.', 'Abrir en el juego', 'Copiar código', 'Copiado. En el juego, entra en Amigos y pégalo.', 'No se pudo copiar. Copia el mensaje entero.', 'Este enlace está incompleto. Pide a tu amigo que lo reenvíe.'],
+    de: ['Schaffst du mehr?', 'Jemand hat dir eine Fahrt geschickt. Öffne sie in Pixel Parking und fahr gegen den Geist.', 'Im Spiel öffnen', 'Code kopieren', 'Kopiert. Geh im Spiel zu Freunde und füg ihn ein.', 'Kopieren fehlgeschlagen. Kopiere die ganze Nachricht.', 'Dieser Link ist unvollständig. Lass ihn dir noch mal schicken.'],
+    fr: ['Tu peux me battre ?', 'On t’a envoyé un trajet à battre. Ouvre-le dans Pixel Parking et affronte le fantôme.', 'Ouvrir dans le jeu', 'Copier le code', 'Copié. Dans le jeu, va dans Amis et colle-le.', 'Copie impossible. Copie tout le message.', 'Ce lien est incomplet. Demande à ton ami de le renvoyer.'],
+    it: ['Riesci a battermi?', 'Ti hanno inviato una guida da battere. Aprila in Pixel Parking e sfida il fantasma.', 'Apri nel gioco', 'Copia codice', 'Copiato. Nel gioco vai su Amici e incollalo.', 'Copia non riuscita. Copia tutto il messaggio.', 'Questo link è incompleto. Fattelo rimandare.'],
+    pt: ['Consegue me vencer?', 'Um amigo enviou um trajeto para você superar. Abra no Pixel Parking e corra contra o fantasma.', 'Abrir no jogo', 'Copiar código', 'Copiado. No jogo, entre em Amigos e cole.', 'Não deu para copiar. Copie a mensagem inteira.', 'Este link está incompleto. Peça para seu amigo enviar de novo.']
+  };
+  var l = (navigator.language || 'en').slice(0, 2).toLowerCase(), t = T[l] || T.en, $ = function (i) { return document.getElementById(i); };
+  document.documentElement.lang = T[l] ? l : 'en';
+  var kod = location.hash.slice(1); if (!/^[A-Za-z0-9_-]{40,8000}$/.test(kod)) kod = '';
+  $('h').textContent = t[0]; $('p').textContent = kod ? t[1] : t[6];
+  if (!kod) return;
+  $('ac').textContent = t[2]; $('ac').href = 'pixelparking://meydan/#' + kod; $('ac').hidden = false;
+  $('kop').textContent = t[3]; $('kop').hidden = false;
+  $('kop').onclick = function () {
+    var ok = function () { $('s').textContent = t[4]; }, no = function () { $('s').textContent = t[5]; };
+    try { navigator.clipboard.writeText(location.href).then(ok, no); } catch (e) { no(); }
+  };
+})();
+</script>
+</body>
+</html>
