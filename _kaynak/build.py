@@ -21,6 +21,8 @@ PP_SHOTS = [
     ('5-mukemmel', 'A perfect park', 'Mükemmel park'),
     ('6-garaj', 'Your garage', 'Garajın'),
     ('7-serbest', 'Free Ride', 'Serbest Sürüş'),
+    ('8-mahalle', 'Neighborhood jobs', 'Mahallede iş'),
+    ('9-otobus', 'Driving a bus', 'Otobüs sürerken'),
 ]
 
 SHOTS = [
@@ -83,8 +85,8 @@ GAMES = {
     'pixelparking': dict(
         name='Pixel Parking', title='Pixel Parking', icon='/img/pp/icon.png', dir='/img/pp/shots/', shots=PP_SHOTS,
         sub=('A pixel-art parking game, for iPhone', 'iPhone için piksel park oyunu'),
-        text=('Squeeze into tight spots, back into garages and drive onto a ferry without a scratch. 300 short levels in ten areas, from a sunny beach to a neon city, and sixteen cars to collect. No ads, no account, no internet needed.',
-              'Dar yerlere sığ, garaja geri geri gir, feribota tek çizik almadan bin. Güneşli sahilden neon şehre on bölgede 300 kısa bölüm ve toplanacak on altı araba var. Reklam yok, hesap yok, internet gerekmez.')),
+        text=('Squeeze into tight spots, back into garages and drive onto a ferry without a scratch. 500 short levels in sixteen areas, from a sunny beach to a moon base, and 32 cars to collect. No ads, no account, no internet needed.',
+              'Dar yerlere sığ, garaja geri geri gir, feribota tek çizik almadan bin. Güneşli sahilden ay üssüne on altı bölgede 500 kısa bölüm ve toplanacak 32 araba var. Reklam yok, hesap yok, internet gerekmez.')),
 }
 
 def game_block(key, more, first=True):
@@ -131,12 +133,13 @@ def journey():
 '''
 
 AREAS = [('sehir', 'City', 'Şehir'), ('sahil', 'Beach', 'Sahil'), ('koy', 'Village', 'Köy'), ('sonbahar', 'Autumn', 'Sonbahar'), ('liman', 'Harbour', 'Liman'),
-         ('dag', 'Mountain', 'Dağ'), ('santiye', 'Building site', 'Şantiye'), ('col', 'Desert', 'Çöl'), ('havaalani', 'Airport', 'Havaalanı'), ('neon', 'Neon city', 'Neon şehir')]
+         ('dag', 'Mountain', 'Dağ'), ('santiye', 'Building site', 'Şantiye'), ('col', 'Desert', 'Çöl'), ('havaalani', 'Airport', 'Havaalanı'), ('neon', 'Neon city', 'Neon şehir'),
+         ('orman', 'Deep forest', 'Derin orman'), ('lunapark', 'Funfair', 'Lunapark'), ('kale', 'Castle', 'Kale'), ('volkan', 'Volcano', 'Volkan'), ('seker', 'Candy land', 'Şeker diyarı'), ('ay', 'Moon base', 'Ay üssü')]
 
 def areas():
     figs = ''.join(f'<figure><img src="/img/pp/bolge/{i}.jpg" width="440" height="330" loading="lazy" alt=""><figcaption>{L(e, t)}</figcaption></figure>' for i, e, t in AREAS)
     return f'''<section class="journey pixelparking"><div class="wrap">
-  <h2>{L('Ten areas to park in', 'Park edilecek on bölge')}</h2>
+  <h2>{L('Sixteen areas to park in', 'Park edilecek on altı bölge')}</h2>
   <p data-l="en">Every ten levels take you somewhere new, with its own roads, scenery and weather. Night, rain and snow change how a place feels.</p>
   <p data-l="tr">Her on bölümde yeni bir yere gidiyorsun. Her bölgenin yolları, manzarası ve havası farklı; gece, yağmur ve kar da işin içinde.</p>
   <div class="areas">{figs}</div>
@@ -147,7 +150,11 @@ R_NAMES = {'yaygin': ('Common', 'Yaygın'), 'nadir': ('Rare', 'Nadir'), 'epik': 
 PP_CARS = [('sport', 'Sport', 'Spor', 'epik'), ('melocar', 'Melocar', 'Melocar', 'efsane'), ('sedan', 'Sedan', 'Sedan', 'yaygin'), ('hatchback', 'Hatchback', 'Hatchback', 'yaygin'),
            ('coupe', 'Coupe', 'Coupe', 'yaygin'), ('wagon', 'Wagon', 'Station', 'yaygin'), ('van', 'Van', 'Van', 'yaygin'), ('suv', 'SUV', 'SUV', 'yaygin'), ('pickup', 'Pickup', 'Pikap', 'yaygin'),
            ('minivan', 'Minivan', 'Minivan', 'yaygin'), ('taxi', 'Taxi', 'Taksi', 'nadir'), ('police', 'Police', 'Polis', 'nadir'), ('luxury', 'Luxury', 'Lüks', 'nadir'),
-           ('muscle', 'Muscle', 'Muscle', 'epik'), ('supercar', 'Supercar', 'Süper Araba', 'epik'), ('goldmelo', 'Golden Melocar', 'Altın Melocar', 'efsane')]
+           ('muscle', 'Muscle', 'Muscle', 'epik'), ('supercar', 'Supercar', 'Süper Araba', 'epik'),
+           ('mini', 'Mini', 'Mini', 'yaygin'), ('boxtruck', 'Box Truck', 'Kamyonet', 'yaygin'), ('retro', 'Retro Pickup', 'Retro Pikap', 'yaygin'), ('bigpickup', 'Big Pickup', 'Büyük Pikap', 'yaygin'),
+           ('jeep', 'Off-Roader', 'Cip', 'nadir'), ('camper', 'Camper', 'Karavan', 'nadir'), ('dump', 'Dump Truck', 'Damperli', 'nadir'), ('farm', 'Farm Truck', 'Çiftlik Kamyoneti', 'nadir'), ('classic', 'Classic', 'Klasik', 'nadir'),
+           ('schoolbus', 'School Bus', 'Okul Servisi', 'nadir'), ('ambulance', 'Ambulance', 'Ambulans', 'nadir'), ('rally', 'Rally', 'Ralli', 'epik'), ('exotic', 'Exotic', 'Egzotik', 'epik'), ('track', 'Track Car', 'Pist Arabası', 'epik'),
+           ('icecream', 'Ice Cream Van', 'Dondurmacı', 'epik'), ('firetruck', 'Fire Truck', 'İtfaiye', 'epik'), ('goldmelo', 'Golden Melocar', 'Altın Melocar', 'efsane')]
 
 def cars():
     return '<div class="cats cars">' + ''.join(f'<figure class="cat r-{r}"><img class="px" loading="lazy" src="/img/pp/araba/{i}.png" alt=""><figcaption><b>{L(e, t)}</b><small>{L(*R_NAMES[r])}</small></figcaption></figure>' for i, e, t, r in PP_CARS) + '</div>'
@@ -186,7 +193,7 @@ def page_meowtown():
 
 def page_pixelparking():
     inner = (SRC / 'pixelparking.html').read_text().replace('<!--ARABALAR-->', cars())
-    return head('Pixel Parking · Çokobik Games', 'Squeeze into tight spots without a scratch. A pixel-art parking game with 300 levels for iPhone.', '/pixelparking/', og='/img/pp/og.png') + '<body>\n' + nav('games') + '<main>\n' + game_block('pixelparking', False) + (SRC / 'pixelparking-yenilikler.html').read_text() + areas() + f'''<section class="details pixelparking"><div class="wrap">
+    return head('Pixel Parking · Çokobik Games', 'Squeeze into tight spots without a scratch. A pixel-art parking game with 500 levels for iPhone.', '/pixelparking/', og='/img/pp/og.png') + '<body>\n' + nav('games') + '<main>\n' + game_block('pixelparking', False) + (SRC / 'pixelparking-yenilikler.html').read_text() + areas() + f'''<section class="details pixelparking"><div class="wrap">
 {inner}
 </div></section>
 </main>

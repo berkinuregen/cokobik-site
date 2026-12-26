@@ -116,7 +116,7 @@ html[lang=en] .thumbs img[data-l=en], html[lang=tr] .thumbs img[data-l=tr] { dis
 .strip img { display: block; width: 1120px; height: auto; border: 8px solid var(--ink); }
 .strip ol { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: 16px 0 0; padding: 0; }
 .strip li { text-align: center; font: 28px/1 var(--pixel); }
-.areas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px 18px; }
+.areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 22px; }
 .areas figure { margin: 0; }
 .areas img { display: block; width: 100%; height: auto; border: 6px solid var(--ink); }
 .areas figcaption { margin-top: 12px; text-align: center; font: 26px/1 var(--pixel); }
