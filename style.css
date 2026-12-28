@@ -132,6 +132,7 @@ html[lang=en] .thumbs img[data-l=en], html[lang=tr] .thumbs img[data-l=tr] { dis
 .son figure { margin: 0; } .son img { width: 100%; height: auto; border: 8px solid var(--ink); }
 html[lang=en] .son img[data-l=en], html[lang=tr] .son img[data-l=tr] { display: block; }
 .son figcaption { margin-top: 12px; text-align: center; font: 26px/1 var(--pixel); }
+.siradaki { padding-bottom: 40px; }
 .once { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 56px; padding-top: 40px; border-top: 8px solid var(--cizgi); }
 .once h3 { font-size: 36px; }
 
