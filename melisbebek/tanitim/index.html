@@ -3,36 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Melis Bebek: çizimler ve özellikler</title>
-<meta name="description" content="Melis Bebek oyunundaki bütün çizimler ve oyunun nasıl işlediği.">
+<title>Melo Bebek: çizimler ve özellikler</title>
+<meta name="description" content="Melo Bebek oyunundaki bütün çizimler ve oyunun nasıl işlediği.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Çokobik Games">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="https://cokobik.work/melisbebek/tanitim/">
-<meta property="og:title" content="Melis Bebek: çizimler ve özellikler">
-<meta property="og:description" content="Beş yaş, bütün kıyafetler, yaşadığı yerler, sahneler ve kediler.">
+<meta property="og:title" content="Melo Bebek: çizimler ve özellikler">
+<meta property="og:description" content="Beş yaş, Berkay, orkestra, kıyafetler, oyunlar, yaşadığı yerler ve kediler.">
 <meta property="og:image" content="https://cokobik.work/melisbebek/img/kart.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Piksel Melis Bebek sahnede şarkı söylüyor, yanında iki sarman kedi">
+<meta property="og:image:alt" content="Piksel Melo Bebek sahnede şarkı söylüyor, yanında iki sarman kedi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#241722">
 <link rel="icon" type="image/png" href="../img/simge.png">
-  <script type="module" crossorigin src="../assets/index-C1A9yPER.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/oyunlar-DsAJX2TZ.js">
-  <link rel="stylesheet" crossorigin href="../assets/index-Dcp6E_da.css">
+  <script type="module" crossorigin src="../assets/index-ZCRM_4Kq.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-BnyTyFZV.js">
+  <link rel="modulepreload" crossorigin href="../assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="../assets/kopru-8PH--B_B.js">
+  <link rel="modulepreload" crossorigin href="../assets/preload-helper-Tajvzt7p.js">
+  <link rel="modulepreload" crossorigin href="../assets/state-CDdNCyXH.js">
+  <link rel="modulepreload" crossorigin href="../assets/birlikte-kural-CbKfkZ4w.js">
+  <link rel="stylesheet" crossorigin href="../assets/index-gQfQX9RX.css">
 </head>
 <body>
 <header id="kulis">
-  <canvas id="oda" role="img" aria-label="Melis Bebek, iki sarman kedisiyle. Sevmek için dokun."></canvas>
-  <div class="ad"><h1>Melis<br>Bebek</h1><p>Sahneye çıkmaya ve gezmeye bayılan bir sanal bebek. Şarkıcı Melis Karaduman için yapıldı.</p><a class="btn" href="../">Oyunu aç</a></div>
+  <canvas id="oda" role="img" aria-label="Melo Bebek, iki sarman kedisiyle. Sevmek için dokun."></canvas>
+  <div class="ad"><h1>Melo<br>Bebek</h1><p>Sahneye çıkmaya ve gezmeye bayılan bir sanal bebek. Şarkıcı Melis Karaduman için yapıldı.</p><a class="btn" href="../">Oyunu aç</a></div>
 </header>
 <main>
   <section>
     <h2>Beş yaş</h2>
-    <p class="lead">Çocuk olarak başlar. Yemek, konser, ödev ve her yeni gün büyüme puanı getirir. Büyüyünce eski yaşlarına dolaptan dönebilirsin.</p>
+    <p class="lead">Çocuk olarak başlar. Yemek, konser, oyunlar ve her yeni gün büyüme puanı getirir. Büyüyünce eski yaşlarına dolaptan dönebilirsin.</p>
     <div id="yaslar" class="zemin"></div>
   </section>
   <section>
@@ -42,23 +47,52 @@
   </section>
   <section>
     <h2>Dolap</h2>
-    <p class="lead"><span id="kitn"></span> kıyafetin çoğu Melis Karaduman'ın kliplerinden, canlı kayıtlarından ve fotoğraflarından çizildi. Her biri beş yaş için ayrı ayrı var, yaşı değiştirip bak.</p>
+    <p class="lead"><span id="parcan"></span> parça: şapkalar, üstler, altlar, ayakkabılar ve aksesuarlar tek tek alınır, istediğin gibi karıştırılır. Almadan önce Melo'nun üstünde denenir.</p>
+    <div id="tur" class="seg" role="group" aria-label="Parça türü seç"></div>
+    <div id="parcalar" class="sira"></div>
+    <h3>Hazır takımlar</h3>
+    <p class="lead"><span id="kitn"></span> takımın çoğu Melis Karaduman'ın kliplerinden, canlı kayıtlarından ve fotoğraflarından çizildi. Hepsi beş yaşta da giyilir, yaşı değiştirip bak.</p>
     <div id="yas" class="seg" role="group" aria-label="Yaş seç"></div>
     <div id="dolap" class="sira"></div>
   </section>
+  <section>
+    <h2>Berkay <span class="yeni">Yeni</span></h2>
+    <p class="lead">Melo genç olduktan bir süre sonra kapıdan Berkay girer, kedisini arıyordur. O da Melo'yla birlikte büyür. Arayınca gelir, birlikte gezerler, kendi evi de vardır. Genç yetişkinlikte sevgili olurlar, yetişkinlikte evlenirler.</p>
+    <div id="berkaylar" class="zemin"></div>
+  </section>
+  <section class="genis">
+    <h2>Birlikte <span class="yeni">Yeni</span></h2>
+    <p class="lead"><span id="etkinn"></span> etkinlik var: <span id="etkinlikler"></span>. Hepsinin kendi küçük sahnesi var, ilki günlüğe yazılır.</p>
+    <div id="ciftler" class="izgara"></div>
+  </section>
+  <section>
+    <h2>Orkestra <span class="yeni">Yeni</span></h2>
+    <p class="lead">Biz Bize Live ekibi konser verdikçe tek tek katılır. Sahnede Melo'nun arkasında, Prova Odası'nda çalgılarının başında dururlar.</p>
+    <div id="orkestra" class="sira"></div>
+  </section>
+  <section class="genis">
+    <h2>Kalp Kalbe</h2>
+    <p class="lead">Üçünü yan yana getir, topla. Taşlar kalp, kedi, gitar, papatya, davul ve lale. 200 bölüm, on durak, yavaş yavaş zorlaşır. Her yıldız Melo'ya coin kazandırır.</p>
+    <div id="kalpler" class="izgara"></div>
+  </section>
+  <section class="genis">
+    <h2>Sahneye Koş</h2>
+    <p class="lead">Melo arkadan görünür, üç şeritte koşar. Sağa sola kaydır, zıpla, eğil, yoldaki altınları topla. On altın bir Melo coin eder.</p>
+    <div id="kosular" class="izgara"></div>
+  </section>
   <section class="genis">
     <h2>Yaşadığı yerler</h2>
-    <p class="lead">Kulis artık tek ev değil. On yer baştan açık, gökyüzü gerçek saate göre değişir. Her yerde günde bir kez bir hatıra parlar.</p>
+    <p class="lead">Kulis, Mutfak ve Yatak Odası baştan açık. Ötekiler coinle, konserle ya da tanışınca açılır, bir kez açılan hep açık kalır. Gökyüzü gerçek saate göre değişir, her yerde günde bir kez bir hatıra parlar.</p>
     <div id="yerler" class="izgara"></div>
   </section>
   <section class="genis">
-    <h2>Yatak odası <span class="yeni">Yeni</span></h2>
-    <p class="lead">Uyku vakti Melis kedileriyle yatak odasına yürür ve yorganın altına girer. Eksen ayak ucunda, Kirve yerde kıvrılır. İstersen ninni söyle, gece lambasını kapat, duvardaki yıldızlar parlasın.</p>
+    <h2>Yatak odası</h2>
+    <p class="lead">Uyku vakti Melo kedileriyle yatak odasına yürür ve yorganın altına girer. Eksen ayak ucunda, Kirve yerde kıvrılır. İstersen ninni söyle, gece lambasını kapat, duvardaki yıldızlar parlasın.</p>
     <div id="yatak" class="izgara"></div>
     <div id="yorganlar" class="sira"></div>
   </section>
   <section>
-    <h2>Rüyalar <span class="yeni">Yeni</span></h2>
+    <h2>Rüyalar</h2>
     <p class="lead">Uyurken balonda rüyası görünür, uyanınca anlatır. Uyumadan önce neredeyse, rüyası oradan başlar.</p>
     <div id="ruyalar" class="sira"></div>
   </section>
@@ -73,14 +107,14 @@
     <div id="fotolar" class="sira"></div>
   </section>
   <section class="genis">
-    <h2>Süsler</h2>
-    <p class="lead"><span id="susn"></span> süs, beş yuva: duvar, halı, tavan, köşe ve yatak. Bir kez alınır, gittiğin her eve seninle gelir.</p>
+    <h2>Odanı döşe <span class="yeni">Yenilendi</span></h2>
+    <p class="lead"><span id="susn"></span> süs, duvar rengi ve zemin. Her oda ayrı döşenir. Bir kez aldığını bütün odalarda kullanırsın.</p>
     <div id="suslu" class="izgara"></div>
     <div id="susler" class="sira"></div>
   </section>
   <section class="genis">
     <h2>Yürüyüş</h2>
-    <p class="lead">Melis, Eksen ve Kirve birlikte yola çıkar. Soru işaretlerine dokunursan bir şey olur, her yol günde bir hatıra saklar.</p>
+    <p class="lead">Melo, Eksen ve Kirve birlikte yola çıkar. Soru işaretlerine dokunursan bir şey olur, her yol günde bir hatıra saklar.</p>
     <div id="yollar" class="izgara"></div>
   </section>
   <section class="genis">
@@ -90,20 +124,20 @@
   </section>
   <section class="konser">
     <div><h2>Konser</h2>
-      <p class="lead">Notalar şarkının gerçek kaydından ve Melis'in sesinden çıkarıldı. Nota çizgiye gelince dokunursun, uzun notada parmağını basılı tutarsın.</p>
+      <p class="lead">Notalar şarkının gerçek kaydından ve Melis Karaduman'ın sesinden çıkarıldı. Nota çizgiye gelince dokunursun, uzun notada parmağını basılı tutarsın.</p>
       <div id="notalar"></div>
       <dl>
         <dt>Üç zorluk</dt><dd>Kolay, Normal ve Zor. Zorlaştıkça nota da kazanç da artar.</dd>
         <dt>Üç yıldız</dt><dd>İsabet yüzde 40, 70 ve 90'ı geçince birer yıldız gelir.</dd>
-        <dt>Prova</dt><dd>Melis yorgunken prova yapabilirsin. Yormaz, para da kazandırmaz.</dd>
+        <dt>Prova</dt><dd>Melo yorgunken prova yapabilirsin. Yormaz, para da kazandırmaz.</dd>
         <dt>Gecikme ayarı</dt><dd>Kulaklık sesi geciktiriyorsa oyun bunu fark eder ve düzeltmeyi önerir.</dd>
       </dl>
     </div>
-    <figure><canvas id="demo" role="img" aria-label="Konser ekranı: notalar dört şeritten aşağı iniyor, Melis üstte şarkı söylüyor"></canvas><figcaption>Kendi kendine çalan sessiz bir örnek. Sesli hâli oyunda.</figcaption></figure>
+    <figure><canvas id="demo" role="img" aria-label="Konser ekranı: notalar dört şeritten aşağı iniyor, Melo üstte şarkı söylüyor"></canvas><figcaption>Kendi kendine çalan sessiz bir örnek. Sesli hâli oyunda.</figcaption></figure>
   </section>
   <section>
     <h2>Eksen ve Kirve</h2>
-    <p class="lead">Evin iki sarmanı. Gezer, oturur, kestirir, Melis uyuyunca onlar da kıvrılır. Dokununca adlarını söylerler.</p>
+    <p class="lead">Kirve baştan beri evde. Eksen Berkay'ın kedisi, onunla birlikte gelir ve gitmez. Gezer, oturur, kestirir, Melo uyuyunca onlar da kıvrılır. Dokununca adlarını söylerler.</p>
     <div id="kediler"></div>
   </section>
   <section>
@@ -133,9 +167,12 @@
     <div id="hatira" class="sira"></div>
   </section>
   <section>
-    <h2>Mutfak</h2>
-    <p class="lead">Elma ve su bedava, gerisi konser ve ödev parasıyla alınır.</p>
+    <h2>Yemek ve içecek <span class="yeni">Yenilendi</span></h2>
+    <p class="lead">Elma ve su bedava, gerisi oyunlardan ve konserlerden kazanılan coinle alınır.</p>
     <div id="yemekler" class="sira"></div>
+    <h3>Yemek Yap</h3>
+    <p class="lead">Malzemeyi seç, vuruşta doğra, kıvamında al. Pişen dolaba girer ve bedava yenir. Pişirdikçe yeni tarif açılır.</p>
+    <div id="tarifler" class="sira"></div>
   </section>
   <section>
     <h2>Günlük hayat</h2>
@@ -143,15 +180,15 @@
       <dt>Dört ihtiyaç</dt><dd>Tokluk, neşe, enerji ve ses. Oyun kapalıyken de zaman geçer.</dd>
       <dt>Kısa yol</dt><dd>Bir ihtiyaca dokun, onu dolduran yer açılsın. İyi gelecek yemek altın çerçeveyle görünür.</dd>
       <dt>İlk gün</dt><dd>Küçük bir ok önce mutfağı, sonra ilk konseri gösterir. İstediğin gibi gezmek serbest.</dd>
-      <dt>Sen seç Melis</dt><dd>Şarkı listesinde, henüz üç yıldız almadığın bir şarkıyı açar.</dd>
-      <dt>Sevmek</dt><dd>Melis'e dokununca güler, neşesi artar.</dd>
+      <dt>Sen seç Melo</dt><dd>Şarkı listesinde, henüz üç yıldız almadığın bir şarkıyı açar.</dd>
+      <dt>Sevmek</dt><dd>Melo'ya dokununca güler, neşesi artar.</dd>
       <dt>Uyku</dt><dd>Pijamasını giyer, yatağına yatar. Enerjisi dolunca kendi uyanır.</dd>
       <dt>Matematik ödevi</dt><dd>Beş soruluk ödevde her doğru cevap 4 coin kazandırır.</dd>
       <dt>Günün görevleri</dt><dd>Her gün üç küçük görev, her biri 15 coin. Kaçırmanın cezası yok.</dd>
       <dt>Yılbaşı</dt><dd>15 Aralık ile 7 Ocak arasında uğrayana süslü bir çam hediye.</dd>
       <dt>Tatil</dt><dd>Ayarlardan açınca sen dönene kadar kimse acıkmaz.</dd>
       <dt>Yedek kodu</dt><dd>Kaydını bir koda çevirip başka cihazda geri yükleyebilirsin.</dd>
-      <dt>Günlük</dt><dd>Her yeni gün Melis'ten bir not ve 25 coin hediye gelir.</dd>
+      <dt>Günlük</dt><dd>Her yeni gün Melo'dan bir not ve 25 coin hediye gelir.</dd>
       <dt>Ayarlar</dt><dd>Büyük yazı, nota hızı, ses ve gecikme ayarı.</dd>
       <dt>Gizlilik</dt><dd>Kayıt yalnız senin cihazında durur, hiçbir veri toplanmaz.</dd>
     </dl>

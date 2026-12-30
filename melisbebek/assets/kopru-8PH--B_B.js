@@ -1,0 +1,1 @@
+var e=!!globalThis.Capacitor?.isNativePlatform?.();export{e as t};
